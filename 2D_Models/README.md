@@ -191,7 +191,7 @@ python VitPOSE.py
 Compare results:
 
 ```
-python 2d_model_comparison.py
+python comparison.py
 ```
 
 Check outputs:
