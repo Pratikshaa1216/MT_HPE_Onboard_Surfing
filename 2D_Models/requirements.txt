@@ -1,0 +1,14 @@
+transformers 
+torch 
+torchvision 
+pillow 
+requests  
+opencv-python 
+rtmlib 
+onnxruntime-gpu
+torchaudio --index-url https://download.pytorch.org/whl/cu118
+setuptools
+protobuf==3.20.* 
+tqdm 
+scipy
+numpy==1.26.4
