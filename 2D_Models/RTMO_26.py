@@ -9,7 +9,7 @@ from datetime import datetime
 
 # Configuration
 INPUT_DIR = 'Data/raw_data/Videos'  # Directory containing input videos
-BASE_OUTPUT_DIR = "Data/raw_data/2d Data"  # Base directory to save all results
+BASE_OUTPUT_DIR = "Data/raw_data/2d_Data"  # Base directory to save all results
 device = 'cuda'  # 'cpu', 'cuda', or 'mps'
 backend = 'onnxruntime'  # 'opencv', 'onnxruntime', 'openvino'
 
