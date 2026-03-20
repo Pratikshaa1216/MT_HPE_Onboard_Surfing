@@ -211,8 +211,8 @@ def verify_graphmlp_data(data_path="data"):
     inf_check_2d = np.isinf(positions_2d).sum() == 0
     inf_check_3d = np.isinf(positions_3d).sum() == 0
 
-    print(f"NaN values - 2D: {np.isnan(positions_2d).sum()}, 3D: {np.isnan(positions_3d).sum()} → {'✅' if nan_check_2d and nan_check_3d else '❌'}")
-    print(f"Inf values - 2D: {np.isinf(positions_2d).sum()}, 3D: {np.isinf(positions_3d).sum()} → {'✅' if inf_check_2d and inf_check_3d else '❌'}")
+    print(f"NaN values - 2D: {np.isnan(positions_2d).sum()}, 3D: {np.isnan(positions_3d).sum()} → { if nan_check_2d and nan_check_3d else }")
+    print(f"Inf values - 2D: {np.isinf(positions_2d).sum()}, 3D: {np.isinf(positions_3d).sum()} → { if inf_check_2d and inf_check_3d else }")
 
     # Check data ranges
     print(f"\nDATA RANGES:")
