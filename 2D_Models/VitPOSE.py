@@ -14,9 +14,12 @@ print(f"Using device: {device}")
 # -----------------------------
 # Configuration
 # -----------------------------
+# Example:
+# INPUT_VIDEOS_DIR = "/home/user/my_videos"
+# BASE_OUTPUT_DIR = "/home/user/output"
 # Input and output directories
 INPUT_VIDEOS_DIR = "Data/raw_data/Videos"
-BASE_OUTPUT_DIR = "Data/raw_data/2d Data"
+BASE_OUTPUT_DIR = "Data/raw_data/2d_Data"
 
 # Create organized directory structure
 def create_project_structure():
@@ -38,6 +41,7 @@ def create_project_structure():
 # -----------------------------
 # Load Models (once at the beginning)
 # -----------------------------
+# Models will be downloaded automatically on first run (~1-2GB)
 print("Loading models...")
 person_image_processor = AutoProcessor.from_pretrained("PekingU/rtdetr_r50vd_coco_o365")
 person_model = RTDetrForObjectDetection.from_pretrained("PekingU/rtdetr_r50vd_coco_o365").to(device)
