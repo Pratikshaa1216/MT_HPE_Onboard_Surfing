@@ -665,7 +665,7 @@ Dataset Statistics:
 
 ---
 
-## ❓ FAQ
+## FAQ
 
 <details>
 <summary><b>Q: What pose detectors are supported?</b></summary>
