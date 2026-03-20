@@ -1,5 +1,5 @@
 # Data Preprocessing Pipeline for 3D Human Pose Estimation
-## Complete Guide: From Raw Data to Model-Ready Format
+
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![NumPy](https://img.shields.io/badge/NumPy-1.19+-orange.svg)](https://numpy.org/)
