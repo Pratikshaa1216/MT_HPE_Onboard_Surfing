@@ -32,7 +32,7 @@ def create_project_structure():
 
     return {
         'output_videos': os.path.join(BASE_OUTPUT_DIR, "Output_videos"),
-        'pose_data_npz': os.path.join(BASE_OUTPUT_DIR, "Pose_data_npz")
+        'pose_data_npz': os.path.join(BASE_OUTPUT_DIR, "Pose_data_npz_par1")
     }
 
 # -----------------------------
@@ -308,8 +308,8 @@ def main():
     print(f"\nProcessing complete!")
     print(f"Successfully processed {successful_processing} out of {len(video_files)} videos")
     print(f"\nOutput locations:")
-    print(f"  Processed videos: {output_paths['output_videos']}")
-    print(f"  Pose data (NPZ): {output_paths['pose_data_npz']}")
+    print(f"  Processed videos: {output_paths['output_videos']}") # e.g., "/home/user/videos"
+    print(f"  Pose data (NPZ): {output_paths['pose_data_npz']}") # e.g., "/home/user/output"
 
 if __name__ == "__main__":
     main()
