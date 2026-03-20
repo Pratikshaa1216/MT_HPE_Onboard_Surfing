@@ -11,16 +11,16 @@ This repository contains a **complete preprocessing pipeline** for converting ra
 
 ---
 
-## 🎯 Overview
+##  Overview
 
 ### What This Pipeline Does
 
-- ✅ **2D Processing:** RTMO/pose detector outputs → H3.6M 2D format
-- ✅ **3D Processing:** C3D motion capture files → H3.6M 3D format  
-- ✅ **Synchronization:** Frame-by-frame alignment of 2D/3D data
-- ✅ **Normalization:** 2D to [0,1] range, 3D to root-centered coordinates
-- ✅ **Validation:** Comprehensive quality checks and verification
-- ✅ **Model-Ready:** Direct compatibility with pose estimation models
+- **2D Processing:** RTMO/pose detector outputs → H3.6M 2D format
+- **3D Processing:** C3D motion capture files → H3.6M 3D format  
+- **Synchronization:** Frame-by-frame alignment of 2D/3D data
+- **Normalization:** 2D to [0,1] range, 3D to root-centered coordinates
+- **Validation:** Comprehensive quality checks and verification
+- **Model-Ready:** Direct compatibility with pose estimation models
 
 ### Pipeline Architecture
 
@@ -56,7 +56,7 @@ This repository contains a **complete preprocessing pipeline** for converting ra
 
 ---
 
-## 📋 Table of Contents
+##  Table of Contents
 
 - [Features](#features)
 - [Installation](#installation)
@@ -73,7 +73,7 @@ This repository contains a **complete preprocessing pipeline** for converting ra
 
 ---
 
-## ✨ Features
+##  Features
 
 ### 2D Processing (`2d_data_preprocessing.py`)
 - **Multi-Format Support:** RTMO-17, VitPOSE, AlphaPose, OpenPose, YOLO
@@ -99,7 +99,7 @@ This repository contains a **complete preprocessing pipeline** for converting ra
 
 ---
 
-## 🔧 Installation
+##  Installation
 
 ### Prerequisites
 
@@ -119,12 +119,12 @@ pip install ezc3d>=1.4.0
 ### Verify Installation
 
 ```bash
-python -c "import numpy, cv2, ezc3d; print('✅ All dependencies installed!')"
+python -c "import numpy, cv2, ezc3d; print('All dependencies installed!')"
 ```
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### One-Command Pipeline
 
@@ -163,16 +163,16 @@ Data/splits/
 ├── train_3d.npz          # (44323, 17, 3) - 3D poses
 └── data_2d_complete.npz  # Backup before splitting
 
-✅ Total frames: 44,323
-✅ 2D range: [0.000, 1.000]
-✅ 3D range: [-3.456, 3.234]
-✅ 3D mean: 0.000, std: 1.000
-✅ Hip at origin: [0.000, 0.000, 0.000]
+ Total frames: 44,323
+ 2D range: [0.000, 1.000]
+ 3D range: [-3.456, 3.234]
+ 3D mean: 0.000, std: 1.000
+ Hip at origin: [0.000, 0.000, 0.000]
 ```
 
 ---
 
-## 📁 Data Structure
+##  Data Structure
 
 ### Required Input Structure
 
@@ -245,7 +245,7 @@ train_3d.npz:
 
 ---
 
-## 🔄 Pipeline Stages
+##  Pipeline Stages
 
 ## Stage 1: 2D Preprocessing
 
@@ -276,15 +276,15 @@ python 2d_data_preprocessing.py
 ### Expected Output
 
 ```
-✅ Found 50 .npz files.
+ Found 50 .npz files.
 
 ============================================================
-📂 Processing file: action1.npz
+ Processing file: action1.npz
 Number of frames: 1200
 Keypoints shape: (17, 3)
-✅ 2D saved: action1_2d.npz (1200, 17, 3)
+ 2D saved: action1_2d.npz (1200, 17, 3)
 
-📌 First frame sample:
+ First frame sample:
 [[0.512 0.634 0.987]   # Hip
  [0.523 0.698 0.954]   # RHip
  ...
@@ -344,9 +344,9 @@ python 3d_data_preprocessing.py
 [Video] Frame Rate: 50.00 fps | Total Frames: 1200
 [✓] action1: 1200 valid frames saved to JSON
 
-✅ 3D saved: action1_3d.npz (1200, 17, 3)
+ 3D saved: action1_3d.npz (1200, 17, 3)
 
-📌 First frame sample:
+ First frame sample:
 [[  0.000   0.000   0.000]   # Hip (at origin)
  [ 45.231  12.456  -8.321]   # RHip
  [ 78.123  23.567 -15.234]   # RKnee
@@ -405,37 +405,37 @@ Loaded action1: 2D shape (1200, 17, 3), 3D shape (1200, 17, 3)
 Loaded action2: 2D shape (850, 17, 3), 3D shape (850, 17, 3)
 ...
 
-✅ Final shapes before processing:
+ Final shapes before processing:
 2D: (44323, 17, 3)
 3D: (44323, 17, 3)
 
 NaN values in 3D data: 0
 After removing NaN frames: 2D (44323, 17, 2), 3D (44323, 17, 3)
 
-📊 Before normalization:
+ Before normalization:
 2D range: -345.234 to 1890.567
 3D range: -1245.234 to 2134.567
 3D mean: 23.456, std: 345.678
 
-📊 After normalization:
+ After normalization:
 2D range: 0.000 to 1.000
 3D range: -3.456 to 3.234
 3D mean: 0.000, std: 1.000
 Sample limb length (hip to RHip): 1.234
 
-✅ Preprocessing completed!
+ Preprocessing completed!
 Final 2D shape: (44323, 17, 2)
 Final 3D shape: (44323, 17, 3)
 
 🔍 GRAPHMLP DATA VERIFICATION
 ==================================================
-✅ All required files present
-✅ Data loaded successfully
-✅ All shape requirements met
-✅ No NaN or Inf values
-✅ Data ranges correct
-✅ Normalization verified
-🎉 DATA VERIFICATION: PASSED - Ready for training!
+ All required files present
+ Data loaded successfully
+ All shape requirements met
+ No NaN or Inf values
+ Data ranges correct
+ Normalization verified
+ DATA VERIFICATION: PASSED - Ready for training!
 ```
 
 ### Normalization Details
@@ -457,7 +457,7 @@ Output: Mean ≈ 0, Std ≈ 1, Hip = [0,0,0]
 
 ---
 
-## 🦴 Human3.6M Format
+##  Human3.6M Format
 
 ### Joint Order (17 Keypoints)
 
@@ -521,7 +521,7 @@ Index | Joint Name    | Parent       | Body Part
 
 ---
 
-## ✅ Verification
+##  Verification
 
 ### Automatic Verification
 
@@ -544,7 +544,7 @@ print(f'2D: {d2d.shape}, range: [{d2d.min():.3f}, {d2d.max():.3f}]')
 print(f'3D: {d3d.shape}, range: [{d3d.min():.3f}, {d3d.max():.3f}]')
 print(f'3D mean: {d3d.mean():.3f}, std: {d3d.std():.3f}')
 print(f'Hip: {d3d[:, 0, :].mean(axis=0)}')
-print('✅ All checks passed!' if d2d.shape[0] == d3d.shape[0] else '❌ Error')
+print(' All checks passed!' if d2d.shape[0] == d3d.shape[0] else '❌ Error')
 "
 ```
 
@@ -582,7 +582,7 @@ Dataset Statistics:
 
 ---
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### Common Issues and Solutions
 
@@ -671,12 +671,12 @@ Dataset Statistics:
 <summary><b>Q: What pose detectors are supported?</b></summary>
 
 **Supported 2D Detectors:**
-- RTMO-17 ✅ (recommended)
-- VitPOSE ✅
-- HRNet ✅
-- AlphaPose ✅
-- OpenPose ✅
-- YOLO ✅
+- RTMO-17  (recommended)
+- VitPOSE 
+- HRNet 
+- AlphaPose 
+- OpenPose 
+- YOLO 
 
 **Requirements:**
 - Must output 17+ joints
@@ -688,9 +688,9 @@ Dataset Statistics:
 <summary><b>Q: What mocap systems are compatible?</b></summary>
 
 **Supported Systems:**
-- Vicon ✅ (C3D export)
-- Optitrack ✅ (C3D export)
-- Qualisys ✅ (C3D export)
+- Vicon  (C3D export)
+- Optitrack  (C3D export)
+- Qualisys  (C3D export)
 - Any system that exports to C3D format
 
 **Requirements:**
@@ -782,7 +782,7 @@ np.savez('Data/splits/valid_2d.npz', positions_2d=val_2d)
 np.savez('Data/splits/valid_3d.npz', positions_3d=val_3d)
 np.savez('Data/splits/test_2d.npz', positions_2d=test_2d)
 np.savez('Data/splits/test_3d.npz', positions_3d=test_3d)
-print('✅ Splits created!')
+print(' Splits created!')
 "
 ```
 </details>
@@ -805,7 +805,7 @@ Both normalizations are required by pose estimation models.
 
 ---
 
-## 📊 Use Cases
+##  Use Cases
 
 This preprocessed data is ready for:
 
@@ -817,7 +817,7 @@ This preprocessed data is ready for:
 
 ---
 
-## 🔗 Integration with Models
+##  Integration with Models
 
 ### GraphMLP
 
@@ -859,7 +859,7 @@ python motionagformer/train.py \
 
 ---
 
-## 📝 File Descriptions
+##  File Descriptions
 
 | File | Purpose | Input | Output |
 |------|---------|-------|--------|
@@ -869,7 +869,7 @@ python motionagformer/train.py \
 
 ---
 
-## 📧 Support
+##  Support
 
 **For Issues:**
 1. Check [Troubleshooting](#troubleshooting) section
@@ -884,13 +884,13 @@ python motionagformer/train.py \
 
 ---
 
-## 📜 License
+##  License
 
 This preprocessing pipeline is designed for academic and research purposes.
 
 ---
 
-## 🎯 Summary
+##  Summary
 
 **Quick Recap:**
 
@@ -907,10 +907,6 @@ This preprocessing pipeline is designed for academic and research purposes.
 - MotionBERT
 - MotionAGFormer
 
-**Total Time:** ~15-20 minutes for 50 sequences
-
 ---
-
-**Happy Preprocessing! 🚀**
 
 Your data is now ready for state-of-the-art 3D pose estimation training!
