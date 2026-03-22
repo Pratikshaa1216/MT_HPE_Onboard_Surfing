@@ -1,7 +1,9 @@
 import sys
 
-# Add the parent implementation folder to Python path
-# so custom helper modules can be imported.
+# ---------------------------------------------------------------------
+# Add parent implementation directory to Python path
+# This allows importing custom helper modules located outside this file.
+# ---------------------------------------------------------------------
 sys.path.append("..//implementation")
 
 from pathlib import Path
@@ -25,31 +27,30 @@ from helper.interpolate import (
 # =====================================================================
 def main(c3ds_dir, out_dir, do_plot=False):
     """
-    Iterate through all files in the input directory and process each .c3d file.
+    Iterate over all .c3d files in the input directory and process them.
 
     Parameters
     ----------
     c3ds_dir : str or Path
         Directory containing raw C3D files.
     out_dir : str or Path
-        Directory where cleaned/interpolated C3D files will be saved.
+        Directory where processed C3D files will be saved.
     do_plot : bool, optional
-        If True, plot processed markers after saving.
+        If True, plot processed marker trajectories after saving.
     """
     c3ds_dir = Path(c3ds_dir)
     out_dir = Path(out_dir)
 
-    # Create output directory if it does not already exist
+    # Ensure output directory exists
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    for f in tqdm(listdir(c3ds_dir)):
-        fullpath = Path(join(c3ds_dir, f))
+    for file_name in tqdm(listdir(c3ds_dir)):
+        fullpath = Path(join(c3ds_dir, file_name))
 
-        # Skip anything that is not a file or not a .c3d file
-        if not isfile(fullpath) or not f.lower().endswith(".c3d"):
+        # Skip non-files and non-C3D files
+        if not isfile(fullpath) or not file_name.lower().endswith(".c3d"):
             continue
 
-        # Process one C3D file at a time
         fix_file(fullpath, out_dir, do_plot)
 
 
@@ -58,82 +59,83 @@ def main(c3ds_dir, out_dir, do_plot=False):
 # =====================================================================
 def fix_file(c3d_file_path: Path, out_dir: Path, do_plot=False):
     """
-    Load one C3D file, clean all marker trajectories, interpolate missing data,
-    smooth the result, and save the cleaned file.
+    Process a single C3D file:
+    - Load marker trajectories
+    - Smooth raw signals
+    - Interpolate missing values
+    - Validate interpolation quality
+    - Clamp and smooth final result
+    - Save cleaned file
 
     Parameters
     ----------
     c3d_file_path : Path
-        Input C3D file path.
+        Path to the input C3D file.
     out_dir : Path
-        Output directory for cleaned C3D.
+        Output directory.
     do_plot : bool, optional
-        If True, visualise the processed markers.
+        If True, plot processed markers.
     """
 
-    # Construct output path with same filename in the output directory
     outpath = out_dir / f"{c3d_file_path.stem}{c3d_file_path.suffix}"
 
-    # Load C3D file
+    # Load file
     c3d = ezc3d.c3d(str(c3d_file_path))
 
-    # Read marker names and original point data
     marker_names = get_marker_names(str(c3d_file_path))
     point_data_old = c3d["data"]["points"]
 
-    # Create empty array with same shape as original data
-    # This will store cleaned x/y/z trajectories
+    # Allocate array for processed data
     point_data = np.empty_like(point_data_old)
 
-    # Number of markers in current file
     marker_count = len(marker_names)
-
     print(f"\nProcessing: {c3d_file_path.name} ({marker_count} markers)")
 
     # -----------------------------------------------------------------
-    #           PROCESS SINGLE MARKER
+    #               PER-MARKER PROCESSING FUNCTION
     # -----------------------------------------------------------------
     def process_marker(i):
         """
-        Process one marker trajectory:
-        1. Load x, y, z coordinates
-        2. Pre-smooth the signal
+        Process a single marker trajectory.
+
+        Steps:
+        1. Extract x, y, z coordinates
+        2. Apply pre-smoothing
         3. Interpolate missing values
-        4. Check interpolation quality
-        5. Freeze corrupted tail if needed
+        4. Validate interpolation quality
+        5. Freeze corrupted tail segments
 
         Returns
         -------
         tuple
-            (marker_index, x_filled, y_filled, z_filled)
+            (index, x_processed, y_processed, z_processed)
         """
         marker_name = marker_names[i]
 
-        # Get x, y, z trajectory for the i-th marker
+        # Extract trajectory
         x, y, z = get_keypoints(str(c3d_file_path), i)
 
-        # Apply Gaussian smoothing before interpolation
-        # to reduce noise and make interpolation more stable
-        x = gaussian_filter1d(x, 3)
-        y = gaussian_filter1d(y, 3)
-        z = gaussian_filter1d(z, 3)
+        # Pre-smoothing to reduce noise before interpolation
+        x = gaussian_filter1d(x, sigma=3)
+        y = gaussian_filter1d(y, sigma=3)
+        z = gaussian_filter1d(z, sigma=3)
 
-        # Interpolate missing marker samples using custom hybrid method
+        # Interpolate missing values
         x_filled, y_filled, z_filled = interpolate_missing_hybrid(
             x, y, z, marker_name
         )
 
-        # Compare original vs interpolated trajectories and report issues
+        # Validate interpolation quality
         check_interpolation_quality(x, x_filled, marker_name)
         check_interpolation_quality(y, y_filled, marker_name)
         check_interpolation_quality(z, z_filled, marker_name)
 
-        # Freeze only the corrupted tail so clean trajectories remain unchanged
+        # Freeze unreliable tail segments
         x_filled = freeze_tail(x_filled)
         y_filled = freeze_tail(y_filled)
         z_filled = freeze_tail(z_filled)
 
-        # Print debug values for pelvis markers
+        # Debug output for pelvis markers
         if marker_name in ["LASI", "RASI"]:
             print(
                 f"Final {marker_name}: "
@@ -143,16 +145,14 @@ def fix_file(c3d_file_path: Path, out_dir: Path, do_plot=False):
         return i, x_filled, y_filled, z_filled
 
     # -----------------------------------------------------------------
-    #               PARALLEL PROCESSING
+    #               PARALLEL EXECUTION
     # -----------------------------------------------------------------
-    # Process all markers in parallel to speed up the pipeline
     with ThreadPoolExecutor(max_workers=8) as executor:
         results = list(executor.map(process_marker, range(marker_count)))
 
     # -----------------------------------------------------------------
-    #               RECOMBINE MARKERS
+    #               RECOMBINE RESULTS
     # -----------------------------------------------------------------
-    # Place processed x, y, z back into the point_data array
     for i, x, y, z in results:
         point_data[0, i, :] = x
         point_data[1, i, :] = y
@@ -161,132 +161,103 @@ def fix_file(c3d_file_path: Path, out_dir: Path, do_plot=False):
     # -----------------------------------------------------------------
     #               CLAMP EXTREME VALUES
     # -----------------------------------------------------------------
-    # Limit coordinates to a physically reasonable range
-    # to avoid extreme outliers or broken interpolation results
-    print("Clamping unrealistic coordinate ranges...")
-    point_data = np.clip(point_data, -2000, +2000)
+    print("Clamping coordinate range to ±2000 mm...")
+    point_data = np.clip(point_data, -2000, 2000)
 
     # -----------------------------------------------------------------
     #               FINAL SMOOTHING
     # -----------------------------------------------------------------
-    # Apply one more light Gaussian smoothing pass
-    # after interpolation and recombination
-    print("Final smoothing (Gaussian sigma=2)...")
+    print("Applying final Gaussian smoothing (sigma=2)...")
     for i in range(marker_count):
         point_data[0, i, :] = gaussian_filter1d(point_data[0, i, :], 2)
         point_data[1, i, :] = gaussian_filter1d(point_data[1, i, :], 2)
         point_data[2, i, :] = gaussian_filter1d(point_data[2, i, :], 2)
 
     # -----------------------------------------------------------------
-    #               WRITE OUTPUT C3D
+    #               WRITE OUTPUT
     # -----------------------------------------------------------------
-    # Replace original point data with cleaned data
     c3d["data"]["points"] = point_data
 
-    # Keep only labels that correspond to used markers
+    # Keep only valid labels
     c3d["parameters"]["POINT"]["LABELS"]["value"] = (
         c3d["parameters"]["POINT"]["LABELS"]["value"][:marker_count]
     )
 
-    # Remove metadata fields that may become inconsistent after editing
+    # Remove metadata that may become inconsistent
     del c3d["data"]["meta_points"]["residuals"]
     del c3d["data"]["meta_points"]["camera_masks"]
 
-    # Save cleaned C3D file
     c3d.write(str(outpath))
-    print(f"Saved cleaned file: {outpath}")
+    print(f"Saved: {outpath}")
 
-    # Verify saved file for NaNs and unrealistic values
+    # Verify output
     verify_c3d_interpolation(c3d_file_path, outpath)
 
-    # Optionally plot marker trajectories
     if do_plot:
         plot_multi(str(outpath), marker_names)
 
 
 # =====================================================================
-#                  VERIFICATION LOGIC
+#                  VERIFICATION
 # =====================================================================
 def verify_c3d_interpolation(original_file, interpolated_file, jump_threshold=5.0):
     """
-    Verify the output C3D file after interpolation.
+    Perform basic validation of the processed C3D file.
 
     Checks:
-    - Number of NaNs before and after
+    - NaN count before and after processing
     - Maximum absolute coordinate value
-    - Basic sanity check of written file
 
     Parameters
     ----------
-    original_file : str or Path
-        Original raw C3D file.
-    interpolated_file : str or Path
-        Cleaned/interpolated C3D file.
-    jump_threshold : float, optional
-        Reserved for future jump-based validation.
+    original_file : Path
+        Original file.
+    interpolated_file : Path
+        Processed file.
+    jump_threshold : float
+        Reserved for future trajectory jump validation.
     """
-    print(f"\nVerifying:")
-    print(f"   Original:     {original_file}")
-    print(f"   Interpolated: {interpolated_file}")
+    print("\nVerifying output file...")
 
-    # Load both original and interpolated files
     c3d_orig = ezc3d.c3d(str(original_file))
     c3d_interp = ezc3d.c3d(str(interpolated_file))
 
-    # Extract point arrays
     orig = c3d_orig["data"]["points"]
     interp = c3d_interp["data"]["points"]
 
-    # Compare NaN counts before and after interpolation
     print(f"NaNs before: {np.isnan(orig).sum()} | after: {np.isnan(interp).sum()}")
 
-    # Check if interpolated values exceed expected physical range
-    mv = np.nanmax(np.abs(interp))
-    if mv > 2500:
-        print(f"Warning: Unphysical value detected ({mv:.1f})")
+    max_val = np.nanmax(np.abs(interp))
+    if max_val > 2500:
+        print(f"Warning: Unphysical value detected ({max_val:.1f} mm)")
     else:
-        print("All values within ±2500 mm.")
+        print("All values within expected range (±2500 mm).")
 
-    print("File verified.\n")
+    print("Verification complete.\n")
 
 
 # =====================================================================
-#                  MAIN ENTRY
+#                  ENTRY POINT
 # =====================================================================
 if __name__ == "__main__":
-    # Parse command-line arguments
     parser = argparse.ArgumentParser(
         description="Clean and interpolate C3D marker trajectories."
     )
-    parser.add_argument(
-        "c3ds_dir",
-        nargs="?",
-        type=str,
-        help="Path to folder containing input .c3d files"
-    )
-    parser.add_argument(
-        "out_dir",
-        nargs="?",
-        type=str,
-        help="Path to folder where cleaned .c3d files will be saved"
-    )
-    parser.add_argument(
-        "--do_plot",
-        action="store_true",
-        help="Plot processed marker trajectories after saving"
-    )
+    parser.add_argument("c3ds_dir", nargs="?", type=str)
+    parser.add_argument("out_dir", nargs="?", type=str)
+    parser.add_argument("--do_plot", action="store_true")
+
     args = parser.parse_args()
 
-    # Use example placeholder paths if no arguments are provided.
-    # Replace these with real paths locally, or pass them via command line.
+    # Fallback example paths
     if args.c3ds_dir is None or args.out_dir is None:
         c3ds_dir = r"/path/to/trimmed_data"
         out_dir = r"/path/to/interpolated_data"
 
-        print("Using example placeholder paths.")
+        print("Using placeholder paths.")
         print(f"Input: {c3ds_dir}")
         print(f"Output: {out_dir}")
-        print("Replace these paths with your local directories or pass them as arguments.\n")
+        print("Provide real paths via command line arguments.\n")
 
         main(c3ds_dir, out_dir, False)
     else:
