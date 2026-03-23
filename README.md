@@ -1264,7 +1264,7 @@ This project provides a **complete, end-to-end pipeline** for human pose estimat
 - **2D Detection:** RTMO-17 
 - **3D Estimation:** MotionAGFormer 
 
-**Get Started:**ª
+**Get Started:**
 ```bash
 # Clone repository
 git clone <your-repo-url>
