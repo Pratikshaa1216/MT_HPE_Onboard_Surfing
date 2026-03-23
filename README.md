@@ -164,7 +164,7 @@ This repository provides a **complete, production-ready pipeline** for:
 - Custom dataset fine-tuning
 
 ### Evaluation & Analysis
-- **7 comprehensive metrics** (MPJPE, P-MPJPE, PCK@50/100/150, AUC, Velocity Error)
+- **comprehensive metrics** (MPJPE, P-MPJPE, PCK@50/100/150, AUC, Velocity Error)
 - **Automated visualization** (training curves, comparisons, 3D overlays)
 - **Model comparison** across all dimensions
 - **Error analysis** and debugging tools
