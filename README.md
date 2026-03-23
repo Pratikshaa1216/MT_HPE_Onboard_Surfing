@@ -462,7 +462,7 @@ python 2d_model_comparison.py
 
 **Recommendation:** Use **RTMO-17** for best 3D reconstruction quality.
 
-** Detailed Guide:** See [`2D_models/README.md`](2D_models/README.md)
+Detailed Guide:See [`2D_models/README.md`](2D_models/README.md)
 
 ---
 
