@@ -1154,7 +1154,7 @@ Each component has its own detailed README:
 
 | Component | Location | Documentation |
 |-----------|----------|---------------|
-| **2D Models** | `2D_Models/` | [README.md](2D_Models/README.md) |
+| **2D Models** | `2D_models/` | [README.md](2D_models/README.md) |
 | **Data Preprocessing** | `Data_preprocessing/` | [README.md](Data_preprocessing/README.md) |
 | **GraphMLP** | `3D_models/GraphMLP/` | [README.md](3D_models/GraphMLP/README.md) |
 | **MotionBERT** | `3D_models/MotionBERT/` | [README.md](3D_models/MotionBERT/README.md) |
