@@ -1148,7 +1148,7 @@ The pipeline will automatically include the new data.
 
 ---
 
-## 📚 Component Documentation
+##  Component Documentation
 
 Each component has its own detailed README:
 
