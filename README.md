@@ -1185,6 +1185,14 @@ If you use this project in your research, please cite the respective papers:
   year={2024}
 }
 ```
+**RTMPose:**
+```bibtex
+@article{rtmpose2023,
+   title={RTMPose: Real-Time Multi-Person Pose Estimation based on MMPose}, 
+   author={Tao Jiang and Peng Lu and Li Zhang and Ningsheng Ma and Rui Han and Chengqi Lyu and Yining Li and Kai Chen},
+   year={2023}
+}
+```
 
 ### 3D Models
 
