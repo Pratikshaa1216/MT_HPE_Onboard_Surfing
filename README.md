@@ -237,9 +237,9 @@ pip install timm einops wandb
 python verify_installation.py
 
 # Expected output:
-# ✅ PyTorch: 2.0.0
-# ✅ CUDA available: True
-# ✅ All dependencies installed
+#  PyTorch: 2.0.0
+#  CUDA available: True
+#  All dependencies installed
 ```
 
 ---
@@ -1248,11 +1248,11 @@ This project combines multiple open-source implementations. Please refer to indi
 
 This project provides a **complete, end-to-end pipeline** for human pose estimation:
 
-✅ **Multiple 2D detectors** with automated comparison  
-✅ **Comprehensive preprocessing** to standardized format  
-✅ **Three state-of-the-art 3D models** for different use cases  
-✅ **Detailed evaluation** with multiple metrics  
-✅ **Production-ready** with error handling and documentation  
+ **Multiple 2D detectors** with automated comparison  
+ **Comprehensive preprocessing** to standardized format  
+ **Three state-of-the-art 3D models** for different use cases  
+ **Detailed evaluation** with multiple metrics  
+ **Production-ready** with error handling and documentation  
 
 **Best Results:**
 - **2D Detection:** RTMO-17 
