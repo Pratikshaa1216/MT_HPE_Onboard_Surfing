@@ -8,7 +8,7 @@ A comprehensive research project for **2D and 3D human pose estimation** featuri
 
 ---
 
-## 🎯 Project Overview
+##  Project Overview
 
 ### What This Project Does
 
@@ -93,13 +93,13 @@ This repository provides a **complete, production-ready pipeline** for:
 
 ---
 
-## 📊 Quick Results Summary
+##  Quick Results Summary
 
 ### 2D Model Comparison Results
 
 | Model | Jitter | Stability | Confidence | Symmetry | Best For |
 |-------|--------|-----------|------------|----------|----------|
-| **RTMO** ⭐ | **0.003622** | **1.000** | 0.863 | **0.759** | Best overall quality |
+| **RTMO**  | **0.003622** | **1.000** | 0.863 | **0.759** | Best overall quality |
 | **ViTPose** | 0.003645 | **1.000** | **0.928** | 0.757 | Highest confidence |
 | **RTMPose** | 0.003648 | **1.000** | 0.846 | 0.754 | Balanced performance |
 
@@ -107,7 +107,7 @@ This repository provides a **complete, production-ready pipeline** for:
 
 | Model | MPJPE | P-MPJPE | PCK@50mm | Parameters | Best For |
 |-------|-------|---------|----------|------------|----------|
-| **MotionAGFormer** ⭐ | **14.46mm** | **11.95mm** | **98.47%** | 11.7M | Best accuracy |
+| **MotionAGFormer**  | **14.46mm** | **11.95mm** | **98.47%** | 11.7M | Best accuracy |
 | MotionBERT | 33.04mm | 27.88mm | 100.00% | 162M | Temporal modeling |
 | GraphMLP | 46.67mm | 39.18mm | 99.84% | 9.5M | Real-time |
 
@@ -115,7 +115,7 @@ This repository provides a **complete, production-ready pipeline** for:
 
 ---
 
-## 📋 Table of Contents
+##  Table of Contents
 
 - [Features](#features)
 - [Installation](#installation)
@@ -134,7 +134,7 @@ This repository provides a **complete, production-ready pipeline** for:
 
 ---
 
-## ✨ Features
+##  Features
 
 ### Complete Pipeline
 - **End-to-end workflow** from raw videos to 3D poses
@@ -171,7 +171,7 @@ This repository provides a **complete, production-ready pipeline** for:
 
 ---
 
-## 🔧 Installation
+##  Installation
 
 ### System Requirements
 
@@ -244,7 +244,7 @@ python verify_installation.py
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Option 1: Complete Pipeline (Recommended for First-Time Users)
 
@@ -316,7 +316,7 @@ python inference.py \
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 HUMAN POSE ESTIMATION IN 2D AND 3D SPACE/
@@ -412,7 +412,7 @@ HUMAN POSE ESTIMATION IN 2D AND 3D SPACE/
 
 ---
 
-## 🔄 Complete Workflow
+##  Complete Workflow
 
 ### Stage 1: 2D Pose Detection
 
@@ -462,7 +462,7 @@ python 2d_model_comparison.py
 
 **Recommendation:** Use **RTMO-17** for best 3D reconstruction quality.
 
-**📖 Detailed Guide:** See [`2D_models/README.md`](2D_models/README.md)
+** Detailed Guide:** See [`2D_models/README.md`](2D_models/README.md)
 
 ---
 
@@ -601,7 +601,7 @@ python train.py \
 | MotionBERT | RTX 3090 | ~4 min | ~2 hours |
 | MotionAGFormer | RTX 3090 | ~3 min | ~2.5 hours |
 
-**📖 Detailed Guides:**
+** Detailed Guides:**
 - GraphMLP: [`3D_models/GraphMLP/README.md`](3D_models/GraphMLP/README.md)
 - MotionBERT: [`3D_models/MotionBERT/README.md`](3D_models/MotionBERT/README.md)
 - MotionAGFormer: [`3D_models/MotionAGFormer/README.md`](3D_models/MotionAGFormer/README.md)
@@ -651,7 +651,7 @@ python error_analysis.py --compare-models
 
 ---
 
-## 📊 Results & Analysis
+##  Results & Analysis
 
 ### 2D Model Comparison
 
@@ -750,7 +750,7 @@ Total improvement: 85% reduction in error
 | 20 | 18.23mm | 39% |
 | 30 | 16.15mm | 46% |
 | 40 | 15.21mm | 49% |
-| **46** | **14.46mm** | **51%** ⭐ Best |
+| **46** | **14.46mm** | **51%**  Best |
 | 50 | 15.62mm | 47% |
 
 **Observations:**
@@ -761,7 +761,7 @@ Total improvement: 85% reduction in error
 
 ---
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### Common Issues
 
@@ -958,7 +958,7 @@ conda install -c conda-forge ezc3d
 
 ---
 
-## ❓ FAQ
+##  FAQ
 
 <details>
 <summary><b>Q: Which 2D model should I use?</b></summary>
@@ -1012,7 +1012,7 @@ conda install -c conda-forge ezc3d
 - Expected MPJPE: 40-50mm
 
 **Recommended:**
-- 40,000-50,000 frames ⭐ (our dataset)
+- 40,000-50,000 frames  (our dataset)
 - 5-10 actions
 - 2-3 subjects
 - Expected MPJPE: 20-35mm
@@ -1162,7 +1162,7 @@ Each component has its own detailed README:
 
 ---
 
-## 📖 Citation
+##  Citation
 
 If you use this project in your research, please cite the respective papers:
 
@@ -1222,7 +1222,7 @@ If you use this project in your research, please cite the respective papers:
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please:
 
@@ -1234,7 +1234,7 @@ Contributions are welcome! Please:
 
 ---
 
-## 📄 License
+##  License
 
 This project combines multiple open-source implementations. Please refer to individual model licenses:
 
@@ -1244,7 +1244,7 @@ This project combines multiple open-source implementations. Please refer to indi
 
 ---
 
-## 🎯 Summary
+##  Summary
 
 This project provides a **complete, end-to-end pipeline** for human pose estimation:
 
