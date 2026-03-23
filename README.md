@@ -1182,7 +1182,7 @@ If you use this project in your research, please cite the respective papers:
 ```bibtex
 @article{rtmo2024,
   title={RTMO: Real-Time Multi-Person Pose Estimation},
-  author={...},
+  author={Peng Lu, Tao Jiang, Yining Li, Xiangtai Li, Kai Chen, Wenming Yang},
   journal={...},
   year={2024}
 }
