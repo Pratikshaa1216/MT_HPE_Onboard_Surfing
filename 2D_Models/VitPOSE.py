@@ -11,9 +11,7 @@ import shutil
 device = "cuda" if torch.cuda.is_available() else "cpu"
 print(f"Using device: {device}")
 
-# -----------------------------
 # Configuration
-# -----------------------------
 # Input and output directories
 INPUT_VIDEOS_DIR = "Data/raw_data/Videos"
 BASE_OUTPUT_DIR = "Data/raw_data/2d Data"
@@ -35,9 +33,7 @@ def create_project_structure():
         'pose_data_npz': os.path.join(BASE_OUTPUT_DIR, "Pose_data_npz")
     }
 
-# -----------------------------
-# Load Models (once at the beginning)
-# -----------------------------
+# Load Models 
 print("Loading models...")
 person_image_processor = AutoProcessor.from_pretrained("PekingU/rtdetr_r50vd_coco_o365")
 person_model = RTDetrForObjectDetection.from_pretrained("PekingU/rtdetr_r50vd_coco_o365").to(device)
@@ -46,9 +42,8 @@ pose_processor = AutoProcessor.from_pretrained("usyd-community/vitpose-plus-base
 pose_model = VitPoseForPoseEstimation.from_pretrained("usyd-community/vitpose-plus-base").to(device)
 print("Models loaded successfully!")
 
-# -----------------------------
+
 # Drawing utilities
-# -----------------------------
 def draw_points(image, keypoints, scores, pose_keypoint_color, keypoint_score_threshold, radius, show_keypoint_weight):
     if pose_keypoint_color is not None:
         assert len(pose_keypoint_color) == len(keypoints)
@@ -90,9 +85,7 @@ def draw_links(image, keypoints, scores, keypoint_edges, link_colors, keypoint_s
                 else:
                     cv2.line(image, (x1, y1), (x2, y2), color, thickness=thickness)
 
-# -----------------------------
 # Palette and edges
-# -----------------------------
 keypoint_edges = pose_model.config.edges
 
 palette = np.array(
@@ -123,9 +116,8 @@ palette = np.array(
 link_colors = palette[[0, 0, 0, 0, 7, 7, 7, 9, 9, 9, 9, 9, 16, 16, 16, 16, 16, 16, 16]]
 keypoint_colors = palette[[16, 16, 16, 16, 16, 9, 9, 9, 9, 9, 9, 0, 0, 0, 0, 0, 0]]
 
-# -----------------------------
+
 # Video Processing Function
-# -----------------------------
 def process_video(video_path, output_paths):
     """Process a single video and save results"""
     print(f"Processing video: {os.path.basename(video_path)}")
@@ -255,9 +247,8 @@ def process_video(video_path, output_paths):
 
     return True
 
-# -----------------------------
+
 # Main Function
-# -----------------------------
 def main():
     """Main function to process all videos in the input directory"""
 
