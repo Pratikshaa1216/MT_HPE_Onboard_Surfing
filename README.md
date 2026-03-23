@@ -509,7 +509,7 @@ print(f' 3D: {d3d.shape}, mean: {d3d.mean():.3f}, std: {d3d.std():.3f}')
 "
 ```
 
-**📖 Detailed Guide:** See [`Data_preprocessing/README.md`](Data_preprocessing/README.md)
+** Detailed Guide:** See [`Data_preprocessing/README.md`](Data_preprocessing/README.md)
 
 ---
 
