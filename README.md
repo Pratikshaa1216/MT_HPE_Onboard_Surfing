@@ -270,7 +270,7 @@ Run each stage individually for more control:
 
 ```bash
 # Stage 1: 2D Pose Detection (choose one model)
-cd 2D_models
+cd 2D_Models
 python RTMO-17.py  # Recommended for best quality
 
 # Stage 2: Data Preprocessing
@@ -280,7 +280,7 @@ python 3d_data_preprocessing.py
 python aligning_2d_3d.py
 
 # Stage 3: 3D Pose Estimation (choose one or all models)
-cd ../3D_models
+cd ../3D_Models
 
 # GraphMLP (fastest)
 cd GraphMLP
@@ -321,7 +321,7 @@ python inference.py \
 ```
 HUMAN POSE ESTIMATION IN 2D AND 3D SPACE/
 │
-├── 2D_models/                          # 2D Pose Detection
+├── 2D_Models/                          # 2D Pose Detection
 │   ├── Data_for_comparison/            # NPZ files for model comparison
 │   │   ├── RTMO/                       # RTMO-17 results
 │   │   ├── RTMO26/                     # RTMO-26 results
@@ -334,7 +334,7 @@ HUMAN POSE ESTIMATION IN 2D AND 3D SPACE/
 │   ├── VitPOSE.py                      # VitPOSE detector
 │   └── 2d_model_comparison.py          # Model comparison script
 │
-├── 3D_models/                          # 3D Pose Estimation
+├── 3D_Models/                          # 3D Pose Estimation
 │   ├── GraphMLP/                       # GraphMLP model
 │   │   ├── main.py                     # Training script
 │   │   ├── model/                      # Model architecture
@@ -418,7 +418,7 @@ HUMAN POSE ESTIMATION IN 2D AND 3D SPACE/
 
 **Goal:** Extract high-quality 2D keypoints from videos
 
-**Location:** `2D_models/`
+**Location:** `2D_Models/`
 
 **Available Models:**
 - **RTMO-17**: 17 COCO keypoints, real-time performance
@@ -428,7 +428,7 @@ HUMAN POSE ESTIMATION IN 2D AND 3D SPACE/
 #### Quick Start
 
 ```bash
-cd 2D_models
+cd 2D_Models
 
 # Process videos with VitPOSE (recommended)
 python VitPOSE.py
@@ -462,7 +462,7 @@ python 2d_model_comparison.py
 
 **Recommendation:** Use **RTMO-17** for best 3D reconstruction quality.
 
-Detailed Guide:See [`2D_models/README.md`](2D_models/README.md)
+Detailed Guide:See [`2D_Models/README.md`](2D_Models/README.md)
 
 ---
 
@@ -517,7 +517,7 @@ print(f' 3D: {d3d.shape}, mean: {d3d.mean():.3f}, std: {d3d.std():.3f}')
 
 **Goal:** Estimate 3D poses from preprocessed 2D keypoints
 
-**Location:** `3D_models/`
+**Location:** `3D_Models/`
 
 **Available Models:**
 - **GraphMLP**: Fast, lightweight, single-frame
@@ -538,7 +538,7 @@ print(f' 3D: {d3d.shape}, mean: {d3d.mean():.3f}, std: {d3d.std():.3f}')
 **Option A: GraphMLP (Fastest)**
 
 ```bash
-cd 3D_models/GraphMLP
+cd 3D_Models/GraphMLP
 
 # Train
 python main.py \
@@ -558,7 +558,7 @@ python main.py \
 **Option B: MotionBERT (Temporal)**
 
 ```bash
-cd 3D_models/MotionBERT
+cd 3D_Models/MotionBERT
 
 # Fine-tune
 python finetune_motionbert_hf.py \
@@ -576,7 +576,7 @@ python motionbert_inferencing.py \
 **Option C: MotionAGFormer (Best Accuracy)**
 
 ```bash
-cd 3D_models/MotionAGFormer
+cd 3D_Models/MotionAGFormer
 
 # Preprocess for MotionAGFormer
 python preprocessing/create_consolidated_dataset.py
@@ -602,9 +602,9 @@ python train.py \
 | MotionAGFormer | RTX 3090 | ~3 min | ~2.5 hours |
 
 ** Detailed Guides:**
-- GraphMLP: [`3D_models/GraphMLP/README.md`](3D_models/GraphMLP/README.md)
-- MotionBERT: [`3D_models/MotionBERT/README.md`](3D_models/MotionBERT/README.md)
-- MotionAGFormer: [`3D_models/MotionAGFormer/README.md`](3D_models/MotionAGFormer/README.md)
+- GraphMLP: [`3D_Models/GraphMLP/README.md`](3D_Models/GraphMLP/README.md)
+- MotionBERT: [`3D_Models/MotionBERT/README.md`](3D_Models/MotionBERT/README.md)
+- MotionAGFormer: [`3D_Models/MotionAGFormer/README.md`](3D_Models/MotionAGFormer/README.md)
 
 ---
 
@@ -1034,11 +1034,11 @@ conda install -c conda-forge ezc3d
 
 ```bash
 # 1. Extract 2D poses
-cd 2D_models
+cd 2D_Models
 python VitPOSE.py --video_dir your_videos/
 
 # 2. Run 3D estimation (no training needed)
-cd ../3D_models/MotionAGFormer
+cd ../3D_Models/MotionAGFormer
 python demo/vis.py --video your_video.mp4
 ```
 
@@ -1111,7 +1111,7 @@ python aligning_2d_3d.py
 
 4. **Re-train or fine-tune:**
 ```bash
-cd ../3D_models/MotionAGFormer
+cd ../3D_Models/MotionAGFormer
 python train.py --config configs/h36m/MotionAGFormer-base.yaml
 ```
 
@@ -1154,11 +1154,11 @@ Each component has its own detailed README:
 
 | Component | Location | Documentation |
 |-----------|----------|---------------|
-| **2D Models** | `2D_models/` | [README.md](2D_models/README.md) |
+| **2D Models** | `2D_Models/` | [README.md](2D_Models/README.md) |
 | **Data Preprocessing** | `Data_preprocessing/` | [README.md](Data_preprocessing/README.md) |
-| **GraphMLP** | `3D_models/GraphMLP/` | [README.md](3D_models/GraphMLP/README.md) |
-| **MotionBERT** | `3D_models/MotionBERT/` | [README.md](3D_models/MotionBERT/README.md) |
-| **MotionAGFormer** | `3D_models/MotionAGFormer/` | [README.md](3D_models/MotionAGFormer/README.md) |
+| **GraphMLP** | `3D_Models/GraphMLP/` | [README.md](3D_Models/GraphMLP/README.md) |
+| **MotionBERT** | `3D_Models/MotionBERT/` | [README.md](3D_Models/MotionBERT/README.md) |
+| **MotionAGFormer** | `3D_Models/MotionAGFormer/` | [README.md](3D_Models/MotionAGFormer/README.md) |
 
 ---
 
@@ -1244,9 +1244,9 @@ Contributions are welcome! Please:
 
 This project combines multiple open-source implementations. Please refer to individual model licenses:
 
-- GraphMLP: [License](3D_models/GraphMLP/LICENSE)
-- MotionBERT: [License](3D_models/MotionBERT/LICENSE)
-- MotionAGFormer: [License](3D_models/MotionAGFormer/LICENSE)
+- GraphMLP: [License](3D_Models/GraphMLP/LICENSE)
+- MotionBERT: [License](3D_Models/MotionBERT/LICENSE)
+- MotionAGFormer: [License](3D_Models/MotionAGFormer/LICENSE)
 
 ---
 
@@ -1264,7 +1264,7 @@ This project provides a **complete, end-to-end pipeline** for human pose estimat
 - **2D Detection:** RTMO-17 
 - **3D Estimation:** MotionAGFormer 
 
-**Get Started:**
+**Get Started:**ª
 ```bash
 # Clone repository
 git clone <your-repo-url>
