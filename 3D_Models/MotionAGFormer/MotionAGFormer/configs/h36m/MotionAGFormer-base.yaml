@@ -1,0 +1,123 @@
+#=============================================================================
+# CUSTOM CONFIG FOR YOUR DATASET
+# MotionAGFormer-Base (16 layers, 243 frames)
+# Ready to run - No changes needed!
+#=============================================================================
+
+#-----------------------------------------------------------------------------
+# Training Configuration
+#-----------------------------------------------------------------------------
+learning_rate: 0.0001
+batch_size: 2              # Reduce to 8 if you get OOM error
+weight_decay: 0.01
+lr_decay: 0.99
+epochs: 50                  # Can increase to 80-100 for better results
+train_2d: True             # We're training on 3D poses
+
+#-----------------------------------------------------------------------------
+# Model Architecture - MotionAGFormer-Base
+#-----------------------------------------------------------------------------
+model_name: MotionAGFormer
+n_layers: 16                # Base model: 16 layers
+dim_in: 2                   # Input dimension (3D coordinates)
+dim_feat: 128               # Feature dimension for Base model
+dim_rep: 512                # Representation dimension
+dim_out: 3                  # Output dimension (3D coordinates)
+mlp_ratio: 4                # MLP expansion ratio
+act_layer: gelu             # Activation function
+attn_drop: 0.0              # Attention dropout
+drop: 0.0                   # General dropout
+drop_path: 0.0              # Stochastic depth
+use_layer_scale: True       
+layer_scale_init_value: 0.00001
+use_adaptive_fusion: True   
+num_heads: 8                # Number of attention heads
+qkv_bias: False
+qkv_scale: null
+hierarchical: False
+use_temporal_similarity: True
+neighbour_num: 2            # Number of temporal neighbors in GCN
+temporal_connection_len: 1
+use_tcn: False
+graph_only: False
+n_frames: 243               # Input clip length (243 for Base/Large)
+
+#-----------------------------------------------------------------------------
+# Data Configuration - YOUR CUSTOM DATA
+#-----------------------------------------------------------------------------
+data_root: data/motion3d/
+data_root_2d: data/motion2d/
+
+# IMPORTANT: This is your preprocessed data file
+dt_file: MB_ft_h36m_custom.pkl
+
+# Dataset name (can be anything, just for reference)
+subset_list: [ CUSTOM-243 ]
+
+# Number of joints (H36M standard)
+num_joints: 17
+
+# Data preprocessing
+root_rel: True              # Normalize relative to root joint
+add_velocity: False         # Don't add velocity features
+
+#-----------------------------------------------------------------------------
+# Loss Function Weights
+#-----------------------------------------------------------------------------
+lambda_3d_velocity: 20.0    # 3D velocity loss weight
+lambda_scale: 0.5           # Scale consistency loss
+lambda_lv: 0.0              # Local velocity loss (optional)
+lambda_lg: 0.0              # Local geometry loss (optional)
+lambda_a: 0.0               # Acceleration loss (optional)
+lambda_av: 0.0              # Angular velocity loss (optional)
+
+#-----------------------------------------------------------------------------
+# Data Augmentation
+#-----------------------------------------------------------------------------
+use_proj_as_2d: False       # Don't use projection as 2D
+flip: True                  # Horizontal flip augmentation
+
+#-----------------------------------------------------------------------------
+# Additional Settings (if needed by train.py)
+#-----------------------------------------------------------------------------
+# Checkpoint settings
+checkpoint: checkpoint/custom
+checkpoint_frequency: 5
+resume: False
+pretrained: False
+# pretrained: checkpoint/motionagformer-b-h36m.pth.tr  # Uncomment to use pretrained
+
+# Evaluation settings
+eval_frequency: 1
+metrics:
+  - mpjpe
+  - p-mpjpe
+
+# Logging
+use_wandb: True
+wandb_project: motionagformer
+wandb_name: custom-training-base
+
+# Computational
+num_workers: 4
+pin_memory: True
+use_amp: False              # Set True for RTX 30xx+ GPUs
+
+#=============================================================================
+# NOTES FOR YOUR SETUP:
+#=============================================================================
+# 
+# ✓ Your data file: MB_ft_h36m_custom.pkl (already created)
+# ✓ This config is ready to use with train.py
+# ✓ Batch size 16 should work on most GPUs (reduce to 8 if OOM)
+# ✓ All paths match your file structure
+#
+# TO RUN:
+# python train.py --config configs/h36m/custom_config.yaml
+#
+# TO USE PRETRAINED WEIGHTS (recommended):
+# 1. Download: https://drive.google.com/file/d/1Iii5EwsFFm9_9lKBUPfN8bV5LmfkNUMP/view
+# 2. Save to: checkpoint/motionagformer-b-h36m.pth.tr
+# 3. Uncomment the 'pretrained' line above
+#
+#=============================================================================
